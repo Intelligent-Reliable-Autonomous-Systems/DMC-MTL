@@ -172,3 +172,86 @@ body {
   max-width: 45%; /* Ensures images scale well */
   height: auto;
 }
+/* ---- DMC-MTL additions ---- */
+.figure-block {
+  margin: 1.5rem 0 2rem 0;
+  text-align: center;
+}
+.figure-block img {
+  max-width: 100%;
+  height: auto;
+}
+.figure-block img.bordered {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.figure-caption {
+  font-size: 0.9rem;
+  color: #555;
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+.stat-tile {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 1rem 0.75rem;
+  height: 100%;
+}
+.stat-tile .stat-value {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2e7d32;
+  line-height: 1.1;
+}
+.stat-tile .stat-label {
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.35rem;
+}
+
+.results-table td, .results-table th {
+  text-align: center !important;
+  vertical-align: middle;
+}
+.results-table td:first-child, .results-table th:first-child {
+  text-align: left !important;
+}
+.results-table tr.is-ours {
+  background: #eef7ee;
+  font-weight: bold;
+}
+
+.deploy-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.75rem;
+  height: 100%;
+}
+.deploy-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.deploy-card .deploy-label {
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+.deploy-card .deploy-sub {
+  font-size: 0.85rem;
+  color: #666;
+}
+.placeholder-card {
+  border: 2px dashed #c0392b;
+  background: #fdf3f2;
+  color: #7b241c;
+  border-radius: 8px;
+  padding: 1rem;
+  height: 100%;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.placeholder-card code {
+  font-size: 0.8rem;
+}

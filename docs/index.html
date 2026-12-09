@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="A Hybrid Modeling Framework for Crop Prediction Tasks.">
-  <meta name="keywords" content="Grape Phenology, Hybrid Modeling">
+        content="DMC-MTL: a hybrid modeling framework that uses a neural network to dynamically calibrate a differentiable biophysical model for grape phenology and cold hardiness prediction. Deployed on AgWeatherNet for the 2026 growing season.">
+  <meta name="keywords" content="Grape Phenology, Cold Hardiness, Hybrid Modeling, Multi-Task Learning, AgWeatherNet, DMC-MTL">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A Hybrid Modeling Framework for Crop Prediction Tasks via Dynamic Parameter Calibration and Multi-Task Learning</title>
 
@@ -12,18 +12,14 @@
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/wofost_icon.png">
+  <link rel="icon" href="./static/images/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
 </head>
 <body>
@@ -39,15 +35,14 @@
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/DMC-MTL/">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
+        <span class="icon"><i class="fas fa-home"></i></span>
       </a>
-
-
-      </div>
+      <a class="navbar-item" href="#summary">Summary</a>
+      <a class="navbar-item" href="#approach">Approach</a>
+      <a class="navbar-item" href="#results">Results</a>
+      <a class="navbar-item" href="#deployment">Deployment</a>
+      <a class="navbar-item" href="#BibTeX">BibTeX</a>
     </div>
-
   </div>
 </nav>
 
@@ -57,16 +52,22 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">A Hybrid Modeling Framework for Crop Prediction Tasks vai Dynamic Parameter Calibration and Multi-Task Learning</h1>
+          <h1 class="title is-1 publication-title">A Hybrid Modeling Framework for Crop Prediction Tasks via Dynamic Parameter Calibration and Multi-Task Learning</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://intelligent-reliable-autonomous-systems.github.io/DMC-MTL-Site/">William Solow<sup>1</sup>, Paola Pesantez-Cabrera<sup>2</sup>, Markus Keller<sup>2</sup>, Lav Khot<sup>2</sup>, Sandhya Saisubramanian<sup>1</sup>, Alan Fern</a><sup>1</sup>,</span>
+            <span class="author-block">William Solow<sup>1</sup>,</span>
+            <span class="author-block">Paola Pesantez-Cabrera<sup>2</sup>,</span>
+            <span class="author-block">Markus Keller<sup>2</sup>,</span>
+            <span class="author-block">Lav Khot<sup>2</sup>,</span>
+            <span class="author-block">Sandhya Saisubramanian<sup>1</sup>,</span>
+            <span class="author-block">Alan Fern<sup>1</sup></span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Oregon State University</span>
+            <span class="author-block"><sup>1</sup>Oregon State University,</span>
             <span class="author-block"><sup>2</sup>Washington State University</span>
           </div>
+
+          <div class="is-size-5 publication-venue" style="margin: 0.5rem auto 0 auto;">IJCAI 2026</div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
@@ -74,20 +75,16 @@
               <span class="link-block">
                 <a href="https://ijcai.org/proceedings/2026/826"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
                   <span>Paper</span>
                 </a>
               </span>
 
-              <!-- ArXiv Link-->
+              <!-- ArXiv Link. -->
               <span class="link-block">
                 <a href="https://arxiv.org/abs/2603.15411"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
                   <span>arXiv</span>
                 </a>
               </span>
@@ -96,24 +93,20 @@
               <span class="link-block">
                 <a href="https://github.com/Intelligent-Reliable-Autonomous-Systems/DMC-MTL"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
+                  <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code</span>
-                  </a>
+                </a>
               </span>
 
-              <!-- Documentation Link. -->
+              <!-- AgWeatherNet Link. -->
               <span class="link-block">
-                <a href="https://weather.wsu.edu/"
+                <a href="https://weather.wsu.edu/models/grape_stages"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="far fa-images"></i>
-                  </span>
+                  <span class="icon"><i class="fas fa-cloud-sun"></i></span>
                   <span>AgWeatherNet</span>
-                  </a>
+                </a>
+              </span>
             </div>
-
           </div>
         </div>
       </div>
@@ -122,32 +115,389 @@
 </section>
 
 
+<!-- Teaser figure. -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/overview.png"
+           alt="Overview of DMC-MTL: a pretrained RNN reads daily weather and selects daily parameters of the GDD phenology model, whose stage predictions inform vineyard management operations."
+           style="width: 100%; height: auto;">
+      <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+        <strong>DMC-MTL</strong> uses a neural network to pick the daily parameters of a biophysical
+        crop model. The result is grape phenology and cold-hardiness forecasts that are accurate,
+        biologically realistic and specific to each cultivar.
+      </h2>
+    </div>
+  </div>
+</section>
+
 
 <section class="section">
   <div class="container is-max-desktop">
+
     <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-          Accurate prediction of crop states (e.g., phenology stages and cold hardiness) is essential for timely farm management 
-          decisions such as irrigation, fertilization, and canopy management to optimize crop yield and quality. While traditional 
-          biophysical models can be used for season-long predictions, they lack the precision required for site-specific management. 
-          Deep learning methods are a compelling alternative, but can produce biologically unrealistic predictions and require 
-          large-scale data. We propose a hybrid modeling approach that uses a neural network to parameterize a differentiable 
-          biophysical model and leverages multi-task learning for efficient data sharing across crop cultivars in data limited 
-          settings. By predicting the parameters of the biophysical model, our approach improves the prediction accuracy while 
-          preserving biological realism. Empirical evaluation using real-world and synthetic datasets demonstrates that our method 
-          improves prediction accuracy by 60\% for phenology and 40\% for cold hardiness compared to deployed biophysical models. 
-          Project site: https://tinyurl.com/DMC-MTL-Site.
+          Accurate prediction of crop states (e.g., phenology stages and cold hardiness) is essential for timely farm management
+          decisions such as irrigation, fertilization, and canopy management to optimize crop yield and quality. While traditional
+          biophysical models can be used for season-long predictions, they lack the precision required for site-specific management.
+          Deep learning methods are a compelling alternative, but can produce biologically unrealistic predictions and require
+          large-scale data. We propose a hybrid modeling approach that uses a neural network to parameterize a differentiable
+          biophysical model and leverages multi-task learning for efficient data sharing across crop cultivars in data limited
+          settings. By predicting the parameters of the biophysical model, our approach improves the prediction accuracy while
+          preserving biological realism. Empirical evaluation using real-world and synthetic datasets demonstrates that our method
+          improves prediction accuracy by 60% for phenology and 40% for cold hardiness compared to deployed biophysical models.
+          </p>
         </div>
       </div>
     </div>
 
+    <!-- Summary. -->
+    <div class="columns is-centered" id="summary">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Summary</h2>
+        <div class="content has-text-justified">
+          <p>
+            Grape growers plan frost protection, fertilizer, irrigation and harvest labor around two
+            crop states: <strong>phenology</strong> (when vines reach bud break, bloom and veraison) and
+            <strong>cold hardiness</strong> (the LTE<sub>50</sub> temperature at which half of the dormant buds would freeze).
+            The models growers use today are biophysical: a Growing Degree Day (GDD) model for phenology
+            and the Ferguson model for cold hardiness. These models are interpretable and always produce
+            biologically sensible curves. Their parameters, however, are fixed for each cultivar, so they
+            cannot adapt to the conditions of a particular season. Deep networks can be more accurate, but
+            they need a lot of data and can make impossible predictions, such as a vine going backwards
+            from bloom to bud break.
+          </p>
+          <p>
+            <strong>DMC-MTL</strong> (Dynamic Model Calibration with Multi-Task Learning) keeps the
+            biophysical model but lets a recurrent neural network choose its parameters <em>every day</em>,
+            based on the weather history up to that day. A single network is shared across all cultivars
+            and is told which cultivar it is predicting through a learned embedding. Cultivars with little data
+            can therefore borrow statistical strength from cultivars with a lot. Because the final prediction
+            still comes from the biophysical model, it obeys the same biological rules as the deployed models.
+          </p>
+          <p>
+            On 32 grape cultivars observed at Washington State University over more than three decades, DMC-MTL
+            reduces phenology error by about <strong>60%</strong> and cold-hardiness error by about
+            <strong>40%</strong> compared to the deployed biophysical models. It also beats deep learning and
+            other hybrid baselines. DMC-MTL phenology forecasts went live on
+            <a href="https://weather.wsu.edu/models/grape_stages">AgWeatherNet</a> for the
+            <strong>2026 growing season</strong>, where they appear next to the existing biophysical model
+            forecasts for Washington growers.
+          </p>
+        </div>
 
+        <!-- Stat tiles. -->
+        <div class="columns is-mobile is-multiline has-text-centered" style="margin-top: 1rem;">
+          <div class="column is-half-mobile is-one-quarter-tablet">
+            <div class="stat-tile">
+              <div class="stat-value">7.6 days</div>
+              <div class="stat-label">phenology RMSE<br>(vs. 18.6 for GDD)</div>
+            </div>
+          </div>
+          <div class="column is-half-mobile is-one-quarter-tablet">
+            <div class="stat-tile">
+              <div class="stat-value">1.21 &deg;C</div>
+              <div class="stat-label">cold-hardiness RMSE<br>(vs. 2.03 for Ferguson)</div>
+            </div>
+          </div>
+          <div class="column is-half-mobile is-one-quarter-tablet">
+            <div class="stat-tile">
+              <div class="stat-value">32</div>
+              <div class="stat-label">grape cultivars<br>(1988&ndash;2025)</div>
+            </div>
+          </div>
+          <div class="column is-half-mobile is-one-quarter-tablet">
+            <div class="stat-tile">
+              <div class="stat-value">2026</div>
+              <div class="stat-label">live on AgWeatherNet<br>for growers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- Approach. -->
+    <div class="columns is-centered" id="approach">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Approach</h2>
 
+        <h3 class="title is-4">Why one model per cultivar isn't enough</h3>
+        <div class="content has-text-justified">
+          <p>
+            Cultivars that see exactly the same weather still differ in when they reach each stage and in how
+            cold-hardy they become. Pooling all the data into one cultivar-agnostic model blurs these differences.
+            Training a separate model per cultivar wastes data, because many cultivars have only a few labeled
+            seasons. Phenology labels are sparse stage transitions, and cold hardiness is measured from
+            dormant canes only every one to four weeks.
+          </p>
+        </div>
+        <div class="figure-block">
+          <img src="./static/images/cultivar_variation.png"
+               alt="Daily phenology stages for five cultivars and cold-hardiness (LTE50) observations for five cultivars during a single season.">
+          <p class="figure-caption">
+            Observations from a single season. <strong>(a)</strong> Phenology of five cultivars and
+            <strong>(b)</strong> cold-hardiness (LTE<sub>50</sub>) measurements for five cultivars. The weather is the same,
+            but each cultivar behaves differently, which motivates a multi-task approach.
+          </p>
+        </div>
+
+        <h3 class="title is-4">Dynamic model calibration with multi-task learning</h3>
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              <strong>Inputs.</strong> Daily weather from AgWeatherNet (temperature, humidity, dew point, solar
+              irradiation, rainfall, wind, evapotranspiration and a periodic date encoding), concatenated with a
+              learned <strong>cultivar embedding</strong>.
+            </li>
+            <li>
+              <strong>Network.</strong> A GRU-based recurrent network reads the season causally and outputs a
+              full set of biophysical-model parameters for each day. A <code>tanh</code> output keeps every
+              parameter inside its physically meaningful range.
+            </li>
+            <li>
+              <strong>Differentiable biophysical model.</strong> The GDD phenology model (base temperature,
+              maximum effective temperature and the thermal-time requirements for bud break, bloom and veraison)
+              and the Ferguson cold-hardiness model (acclimation and deacclimation rates, dormancy base
+              temperatures and hardiness limits) are re-implemented in PyTorch. The network is trained end-to-end
+              by backpropagating through the biophysical model.
+            </li>
+            <li>
+              <strong>Output.</strong> Daily phenological stage (Jan 1 to Sep 7) or LTE<sub>50</sub>
+              (Sep 7 to May 15). Every prediction comes from the biophysical model, so stages always progress in
+              order and hardiness follows realistic acclimation and deacclimation dynamics.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results. -->
+    <div class="columns is-centered" id="results">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Results</h2>
+
+        <h3 class="title is-4">More accurate than deployed, deep learning and hybrid models</h3>
+        <div class="content has-text-justified">
+          <p>
+            We evaluate on real-world grape data from WSU IAREC (Prosser, WA), the WSU Roza Research Farm and
+            Ste. Michelle Wine Estates (Paterson, WA): 31 cultivars for phenology and 20 for cold hardiness, with two
+            withheld test seasons per cultivar and five random seeds.
+          </p>
+        </div>
+        <div class="table-container">
+          <table class="table is-fullwidth is-hoverable results-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Phenology RMSE (days)</th>
+                <th>Cold-Hardiness RMSE (&deg;C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-ours">
+                <td>DMC-MTL (ours)</td>
+                <td>7.63 &plusmn; 3.56</td>
+                <td>1.21 &plusmn; 0.39</td>
+              </tr>
+              <tr>
+                <td>Biophysical model (deployed: GDD / Ferguson)</td>
+                <td>18.58 &plusmn; 5.03*</td>
+                <td>2.03 &plusmn; 0.39*</td>
+              </tr>
+              <tr>
+                <td>Biophysical model (gradient-descent calibrated)</td>
+                <td>12.21 &plusmn; 5.13*</td>
+                <td>1.88 &plusmn; 0.42*</td>
+              </tr>
+              <tr>
+                <td>Deep-MTL (GRU)</td>
+                <td>8.16 &plusmn; 4.20*</td>
+                <td>1.30 &plusmn; 0.46</td>
+              </tr>
+              <tr>
+                <td>PINN</td>
+                <td>8.61 &plusmn; 4.32*</td>
+                <td>1.30 &plusmn; 0.43</td>
+              </tr>
+              <tr>
+                <td>TempHybrid</td>
+                <td>9.84 &plusmn; 4.35*</td>
+                <td>3.45 &plusmn; 0.98*</td>
+              </tr>
+              <tr>
+                <td>Residual Hybrid</td>
+                <td>15.01 &plusmn; 6.00*</td>
+                <td>1.49 &plusmn; 0.52*</td>
+              </tr>
+              <tr>
+                <td>DMC-STL (one model per cultivar)</td>
+                <td>9.57 &plusmn; 3.79*</td>
+                <td>1.62 &plusmn; 0.34*</td>
+              </tr>
+              <tr>
+                <td>DMC-Agg (all cultivars pooled, no embedding)</td>
+                <td>9.81 &plusmn; 4.70*</td>
+                <td>1.51 &plusmn; 0.70*</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-caption">
+          Average seasonal RMSE over all cultivars and five seeds on the test set.
+          * DMC-MTL is significantly better (paired t-test, p &lt; 0.05). Sharing one network across cultivars
+          (DMC-MTL) beats training one model per cultivar (DMC-STL) and pooling cultivars without an embedding (DMC-Agg).
+          Adapted from Table 2 of the paper.
+        </p>
+
+        <h3 class="title is-4" style="margin-top: 2rem;">Biologically realistic predictions</h3>
+        <div class="content has-text-justified">
+          <p>
+            Deep learning models reach similar average error but can produce impossible trajectories, for example
+            dropping back from bud break to dormancy, or sudden jumps in LTE<sub>50</sub>. DMC-MTL predictions are
+            produced by the biophysical model, so phenological stages only move forward and hardiness changes
+            smoothly through acclimation and deacclimation.
+          </p>
+        </div>
+        <div class="figure-block">
+          <img src="./static/images/predictions.png" style="max-width: 600px;"
+               alt="DMC-MTL and Deep-MTL predictions against true observations for grape phenology and cold hardiness.">
+          <p class="figure-caption">
+            DMC-MTL and deep learning predictions for <strong>(a)</strong> grape phenology and
+            <strong>(b)</strong> grape cold hardiness, compared with observations.
+          </p>
+        </div>
+
+        <h3 class="title is-4">Data-efficient across cultivars</h3>
+        <div class="content has-text-justified">
+          <p>
+            Most cultivars have only a handful of labeled seasons. On phenology, DMC-MTL beats deep learning
+            at every amount of training data. On cold hardiness the two are close. The gap between DMC-MTL and the
+            biophysical models grows as more seasons become available. DMC-MTL is also reliable across
+            cultivars: about 90% of cultivars stay within 10 days for phenology and 1.5&nbsp;&deg;C for cold
+            hardiness, while the deployed biophysical models meet those thresholds for almost no cultivars.
+          </p>
+        </div>
+        <div class="columns">
+          <div class="column">
+            <div class="figure-block">
+              <img src="./static/images/data_efficiency.png"
+                   alt="RMSE versus number of training seasons per cultivar for DMC-MTL, Deep-MTL and the biophysical model.">
+              <p class="figure-caption">
+                Test RMSE as the number of training seasons per cultivar grows from 1 to 15, for phenology (blue,
+                left axis) and cold hardiness (red, right axis).
+              </p>
+            </div>
+          </div>
+          <div class="column">
+            <div class="figure-block">
+              <img src="./static/images/rmse_threshold.png"
+                   alt="Percent of cultivars whose RMSE is below a given threshold for DMC-MTL, Deep-MTL, PINN-MTL and the biophysical model.">
+              <p class="figure-caption">
+                Percentage of cultivars whose seasonal RMSE is below a grower's error tolerance, for
+                <strong>(a)</strong> phenology (days) and <strong>(b)</strong> cold hardiness (&deg;C).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deployment. -->
+    <div class="columns is-centered" id="deployment">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Deployed on AgWeatherNet for the 2026 Growing Season</h2>
+        <div class="content has-text-justified">
+          <p>
+            Washington State University's <a href="https://weather.wsu.edu/">AgWeatherNet</a> runs a network of
+            weather stations across Washington and serves decision-support models to more than 26,000 registered
+            growers. Starting with the <strong>2026 growing season</strong>, DMC-MTL phenology forecasts appear as
+            the <strong>Hybrid</strong> model on the
+            <a href="https://weather.wsu.edu/models/grape_stages">Grape Growth Phenology Stages</a> page.
+            Growers can pick a weather station, cultivar and season and compare the Hybrid forecasts of bud break,
+            full bloom and veraison against the existing biophysical models (Zapata and Parker), as well as against a
+            previous season.
+          </p>
+        </div>
+
+        <div class="figure-block">
+          <img class="bordered" src="./assets/agweathernet.png"
+               alt="AgWeatherNet Grape Growth Phenology Stages page for the 100Circles station, Cabernet Sauvignon, 2026 season compared with 2025, showing Zapata, Parker and Hybrid model forecasts.">
+          <p class="figure-caption">
+            AgWeatherNet's Grape Growth Phenology Stages page: <strong>100Circles</strong> station,
+            <strong>Cabernet Sauvignon</strong>, 2026 season compared with 2025. The Hybrid (DMC-MTL) forecasts of
+            bud break, full bloom and veraison are shown next to the Zapata and Parker biophysical models.
+          </p>
+        </div>
+
+        <h3 class="title is-4">Across cultivars and locations</h3>
+        <!--
+          ===================== TODO (Will): AgWeatherNet screenshots =====================
+          The AgWeatherNet model pages are rendered with JavaScript and could not be fetched
+          automatically, so the red dashed cards below are placeholders.
+
+          For each placeholder card:
+            1. Open https://weather.wsu.edu/models/grape_stages
+            2. Choose the station / cultivar / season listed on the card (or any combination
+               you prefer; aim for different cultivars AND different stations).
+            3. Screenshot the summary panel (or the visual timeline).
+            4. Save it as  docs/assets/deployment/<station>_<cultivar>_2026.png
+               (lowercase, underscores, e.g. docs/assets/deployment/prosser_chardonnay_2026.png).
+            5. Replace the whole <div class="placeholder-card">...</div> with:
+
+               <div class="deploy-card">
+                 <img src="./assets/deployment/prosser_chardonnay_2026.png"
+                      alt="AgWeatherNet Hybrid phenology forecast, Prosser station, Chardonnay, 2026">
+                 <div class="deploy-label">Prosser &middot; Chardonnay</div>
+                 <div class="deploy-sub">2026 season</div>
+               </div>
+
+          If AgWeatherNet also serves a DMC-MTL cold-hardiness model, you can add a card for
+          it here in the same way (and mention it in the paragraph above). Delete this
+          comment once all the placeholders are filled.
+          ==================================================================================
+        -->
+        <div class="columns is-multiline">
+          <div class="column is-half">
+            <div class="deploy-card">
+              <img src="./static/images/agweathernet_roza2_cabsauv_2025.png"
+                   alt="AgWeatherNet Grape Growth Stages for the Roza.2 station, Cabernet Sauvignon, 2025: Hybrid model forecasts compared with the Zapata model.">
+              <div class="deploy-label">Roza.2 &middot; Cabernet Sauvignon</div>
+              <div class="deploy-sub">2025 season: Hybrid (DMC-MTL) vs. Zapata model</div>
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="placeholder-card">
+              <strong>PLACEHOLDER: screenshot needed</strong><br>
+              Suggested: <strong>Prosser</strong> station &middot; <strong>Chardonnay</strong> &middot; 2026<br>
+              Save as <code>docs/assets/deployment/prosser_chardonnay_2026.png</code> and replace this card
+              (see the HTML comment above for a template).
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="placeholder-card">
+              <strong>PLACEHOLDER: screenshot needed</strong><br>
+              Suggested: <strong>Roza.2</strong> station &middot; <strong>Riesling</strong> &middot; 2026<br>
+              Save as <code>docs/assets/deployment/roza2_riesling_2026.png</code> and replace this card.
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="placeholder-card">
+              <strong>PLACEHOLDER: screenshot needed</strong><br>
+              Suggested: a station in a different growing region (pick one from the station list) &middot;
+              <strong>Merlot</strong> &middot; 2026<br>
+              Save as <code>docs/assets/deployment/&lt;station&gt;_merlot_2026.png</code> and replace this card.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 
 <section class="section" id="BibTeX">
@@ -161,8 +511,7 @@
   pages     = {7428--7436},
   year      = {2026},
   month     = {8},
-}
-  </code></pre>
+}</code></pre>
   </div>
 </section>
 
@@ -170,16 +519,16 @@
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <a class="icon-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/DMC-MTL" class="external-link" disabled>
+      <a class="icon-link external-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/DMC-MTL">
         <i class="fab fa-github"></i>
       </a>
     </div>
     <div class="columns is-centered">
       <div class="column is-8">
-        <div class="content">
+        <div class="content has-text-centered">
           <p>
             This website was built using the Nerfies <a
-            href="https://github.com/nerfies/nerfies.github.io">source code</a>
+            href="https://github.com/nerfies/nerfies.github.io">source code</a>.
           </p>
         </div>
       </div>

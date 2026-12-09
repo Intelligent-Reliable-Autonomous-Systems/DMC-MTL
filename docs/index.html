@@ -245,7 +245,7 @@
           </p>
         </div>
 
-        <h3 class="title is-4">Dynamic model calibration with multi-task learning</h3>
+        <h3 class="title is-4">Dynamic Model Calibration with Multi-Task Learning</h3>
         <div class="content has-text-justified">
           <ul>
             <li>
@@ -259,7 +259,7 @@
               parameter inside its physically meaningful range.
             </li>
             <li>
-              <strong>Differentiable biophysical model.</strong> The GDD phenology model (base temperature,
+              <strong>Differentiable Biophysical Model.</strong> The GDD phenology model (base temperature,
               maximum effective temperature and the thermal-time requirements for bud break, bloom and veraison)
               and the Ferguson cold-hardiness model (acclimation and deacclimation rates, dormancy base
               temperatures and hardiness limits) are re-implemented in PyTorch. The network is trained end-to-end
@@ -353,7 +353,7 @@
           Adapted from Table 2 of the paper.
         </p>
 
-        <h3 class="title is-4" style="margin-top: 2rem;">Biologically realistic predictions</h3>
+        <h3 class="title is-4" style="margin-top: 2rem;">Biologically Realistic Predictions</h3>
         <div class="content has-text-justified">
           <p>
             Deep learning models reach similar average error but can produce impossible trajectories, for example
@@ -371,7 +371,7 @@
           </p>
         </div>
 
-        <h3 class="title is-4">Data-efficient across cultivars</h3>
+        <h3 class="title is-4">Data-Efficient Across Cultivars</h3>
         <div class="content has-text-justified">
           <p>
             Most cultivars have only a handful of labeled seasons. On phenology, DMC-MTL beats deep learning
@@ -431,67 +431,6 @@
             <strong>Cabernet Sauvignon</strong>, 2026 season compared with 2025. The Hybrid (DMC-MTL) forecasts of
             bud break, full bloom and veraison are shown next to the Zapata and Parker biophysical models.
           </p>
-        </div>
-
-        <h3 class="title is-4">Across cultivars and locations</h3>
-        <!--
-          ===================== TODO (Will): AgWeatherNet screenshots =====================
-          The AgWeatherNet model pages are rendered with JavaScript and could not be fetched
-          automatically, so the red dashed cards below are placeholders.
-
-          For each placeholder card:
-            1. Open https://weather.wsu.edu/models/grape_stages
-            2. Choose the station / cultivar / season listed on the card (or any combination
-               you prefer; aim for different cultivars AND different stations).
-            3. Screenshot the summary panel (or the visual timeline).
-            4. Save it as  docs/assets/deployment/<station>_<cultivar>_2026.png
-               (lowercase, underscores, e.g. docs/assets/deployment/prosser_chardonnay_2026.png).
-            5. Replace the whole <div class="placeholder-card">...</div> with:
-
-               <div class="deploy-card">
-                 <img src="./assets/deployment/prosser_chardonnay_2026.png"
-                      alt="AgWeatherNet Hybrid phenology forecast, Prosser station, Chardonnay, 2026">
-                 <div class="deploy-label">Prosser &middot; Chardonnay</div>
-                 <div class="deploy-sub">2026 season</div>
-               </div>
-
-          If AgWeatherNet also serves a DMC-MTL cold-hardiness model, you can add a card for
-          it here in the same way (and mention it in the paragraph above). Delete this
-          comment once all the placeholders are filled.
-          ==================================================================================
-        -->
-        <div class="columns is-multiline">
-          <div class="column is-half">
-            <div class="deploy-card">
-              <img src="./static/images/agweathernet_roza2_cabsauv_2025.png"
-                   alt="AgWeatherNet Grape Growth Stages for the Roza.2 station, Cabernet Sauvignon, 2025: Hybrid model forecasts compared with the Zapata model.">
-              <div class="deploy-label">Roza.2 &middot; Cabernet Sauvignon</div>
-              <div class="deploy-sub">2025 season: Hybrid (DMC-MTL) vs. Zapata model</div>
-            </div>
-          </div>
-          <div class="column is-half">
-            <div class="placeholder-card">
-              <strong>PLACEHOLDER: screenshot needed</strong><br>
-              Suggested: <strong>Prosser</strong> station &middot; <strong>Chardonnay</strong> &middot; 2026<br>
-              Save as <code>docs/assets/deployment/prosser_chardonnay_2026.png</code> and replace this card
-              (see the HTML comment above for a template).
-            </div>
-          </div>
-          <div class="column is-half">
-            <div class="placeholder-card">
-              <strong>PLACEHOLDER: screenshot needed</strong><br>
-              Suggested: <strong>Roza.2</strong> station &middot; <strong>Riesling</strong> &middot; 2026<br>
-              Save as <code>docs/assets/deployment/roza2_riesling_2026.png</code> and replace this card.
-            </div>
-          </div>
-          <div class="column is-half">
-            <div class="placeholder-card">
-              <strong>PLACEHOLDER: screenshot needed</strong><br>
-              Suggested: a station in a different growing region (pick one from the station list) &middot;
-              <strong>Merlot</strong> &middot; 2026<br>
-              Save as <code>docs/assets/deployment/&lt;station&gt;_merlot_2026.png</code> and replace this card.
-            </div>
-          </div>
         </div>
       </div>
     </div>

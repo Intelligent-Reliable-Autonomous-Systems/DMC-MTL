@@ -223,35 +223,3 @@ body {
   font-weight: bold;
 }
 
-.deploy-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 0.75rem;
-  height: 100%;
-}
-.deploy-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-}
-.deploy-card .deploy-label {
-  font-weight: bold;
-  margin-top: 0.5rem;
-}
-.deploy-card .deploy-sub {
-  font-size: 0.85rem;
-  color: #666;
-}
-.placeholder-card {
-  border: 2px dashed #c0392b;
-  background: #fdf3f2;
-  color: #7b241c;
-  border-radius: 8px;
-  padding: 1rem;
-  height: 100%;
-  font-size: 0.85rem;
-  text-align: left;
-}
-.placeholder-card code {
-  font-size: 0.8rem;
-}
